@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>Tu regalo</title>
+
+
+<style>
+
+body{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:#ff69b4;
+color:white;
+font-family:sans-serif;
+
+}
+
+
+img{
+
+width:250px;
+cursor:pointer;
+transition:.5s;
+
+}
+
+img:hover{
+
+transform:scale(1.1);
+
+}
+
+
+button{
+
+padding:15px;
+font-size:25px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+margin-top:20px;
+
+}
+
+
+</style>
+
+</head>
+<body>
+
+
+<h1>¡¡TIENES UN REGALO!!</h1>
+
+
+<img src="../img/regalo.png" onclick="abrir()">
+
+
+<p>Haz click sobre el regalo.</p>
+
+
+<script>
+
+function abrir(){
+
+window.location.href="mensaje.html";
+
+}
+
+</script>
+
+
+</body>
+</html>

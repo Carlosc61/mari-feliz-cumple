@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cargando...</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-family:'Segoe UI',sans-serif;
+
+overflow:hidden;
+
+background:linear-gradient(-45deg,
+#ff9ad5,
+#ff6fa8,
+#9b6cff,
+#5f8dff);
+
+background-size:400% 400%;
+
+animation:fondo 10s ease infinite;
+
+}
+
+@keyframes fondo{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+/*=========================
+Globos
+=========================*/
+
+.globo{
+
+position:absolute;
+
+font-size:70px;
+
+animation:subir linear infinite;
+
+opacity:.9;
+
+}
+
+.g1{
+left:8%;
+animation-duration:10s;
+}
+
+.g2{
+left:25%;
+animation-duration:13s;
+animation-delay:2s;
+}
+
+.g3{
+right:20%;
+animation-duration:11s;
+}
+
+.g4{
+right:8%;
+animation-duration:14s;
+animation-delay:1s;
+}
+
+@keyframes subir{
+
+from{
+
+bottom:-150px;
+
+}
+
+to{
+
+bottom:110%;
+
+transform:translateX(40px);
+
+}
+
+}
+
+/*=========================
+Tarjeta
+=========================*/
+
+.card{
+
+width:600px;
+
+max-width:90%;
+
+padding:45px;
+
+border-radius:30px;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(15px);
+
+border:1px solid rgba(255,255,255,.3);
+
+box-shadow:0 20px 50px rgba(0,0,0,.3);
+
+text-align:center;
+
+color:white;
+
+z-index:2;
+
+}
+
+/*=========================
+Imagen
+=========================*/
+
+.logo{
+
+width:300px;
+
+max-width:90%;
+
+margin-bottom:20px;
+
+animation:flotar 3s infinite;
+
+}
+
+@keyframes flotar{
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+}
+
+h1{
+
+font-size:40px;
+
+margin-bottom:20px;
+
+letter-spacing:2px;
+
+}
+
+.loader{
+
+width:100%;
+
+height:24px;
+
+background:white;
+
+border-radius:50px;
+
+overflow:hidden;
+
+box-shadow:0 0 15px rgba(255,255,255,.5);
+
+}
+
+.barra{
+
+height:100%;
+
+width:0;
+
+background:linear-gradient(90deg,#ff5da2,#ff82d2,#ffd54f);
+
+border-radius:50px;
+
+animation:cargar 5s linear forwards;
+
+}
+
+@keyframes cargar{
+
+100%{
+
+width:100%;
+
+}
+
+}
+
+p{
+
+margin-top:20px;
+
+font-size:22px;
+
+}
+
+#porcentaje{
+
+margin-top:10px;
+
+font-size:30px;
+
+font-weight:bold;
+
+color:#fff;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="globo g1">🎈</div>
+<div class="globo g2">🎈</div>
+<div class="globo g3">🎈</div>
+<div class="globo g4">🎈</div>
+
+<div class="card">
+
+<img src="../img/fondo.png" class="logo">
+
+<h1>Conectando...</h1>
+
+<div class="loader">
+
+<div class="barra"></div>
+
+</div>
+
+<p>Preparando tu sorpresa... 💖</p>
+
+<div id="porcentaje">0%</div>
+
+</div>
+
+<script>
+
+let numero=0;
+
+const porcentaje=document.getElementById("porcentaje");
+
+const intervalo=setInterval(()=>{
+
+numero++;
+
+porcentaje.innerHTML=numero+"%";
+
+if(numero>=100){
+
+clearInterval(intervalo);
+
+}
+
+},50);
+
+setTimeout(()=>{
+
+window.location.href="buscando.html";
+
+},5000);
+
+</script>
+
+</body>
+
+</html>

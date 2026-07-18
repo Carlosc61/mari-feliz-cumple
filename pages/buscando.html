@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Buscando...</title>
+
+
+<style>
+
+body{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:black;
+color:white;
+font-family:sans-serif;
+
+}
+
+
+h1{
+
+font-size:50px;
+
+}
+
+
+p{
+
+margin-top:20px;
+font-size:25px;
+
+}
+
+</style>
+
+
+</head>
+<body>
+
+
+<h1>BUSCANDO...</h1>
+
+<p id="texto"></p>
+
+
+
+<script>
+
+const mensajes=[
+
+"Buscando a la mejor cumpleañera...",
+"Analizando sonrisa...",
+"Verificando amistad...",
+"Persona encontrada..."
+
+];
+
+let i=0;
+
+const texto=document.getElementById("texto");
+
+
+function mostrar(){
+
+texto.innerHTML=mensajes[i];
+i++;
+
+if(i<mensajes.length){
+
+setTimeout(mostrar,2000);
+
+}
+
+}
+
+
+mostrar();
+
+
+setTimeout(()=>{
+
+window.location.href="analizando.html";
+
+},8000);
+
+
+</script>
+
+</body>
+</html>

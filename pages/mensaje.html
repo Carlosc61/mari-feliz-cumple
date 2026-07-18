@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🎂 Feliz Cumpleaños 🎂</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Segoe UI',sans-serif;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+min-height:100vh;
+
+overflow:auto;
+
+background:linear-gradient(-45deg,#ff8dc7,#ff6fa8,#9b6cff,#6d8cff);
+
+background-size:400% 400%;
+
+animation:fondo 12s ease infinite;
+
+padding:40px;
+
+position:relative;
+
+}
+
+@keyframes fondo{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/*=========================
+CONFETTI
+==========================*/
+
+.confetti{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+opacity:.35;
+
+pointer-events:none;
+
+z-index:1;
+
+}
+
+/*=========================
+TARJETA
+==========================*/
+
+.tarjeta{
+
+position:relative;
+
+z-index:2;
+
+width:90%;
+max-width:900px;
+
+padding:40px;
+
+border-radius:30px;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(15px);
+
+border:2px solid rgba(255,255,255,.3);
+
+box-shadow:0 15px 50px rgba(0,0,0,.35);
+
+text-align:center;
+
+color:white;
+
+}
+
+/*=========================
+IMAGEN FELIZ
+==========================*/
+
+.feliz{
+
+width:350px;
+
+max-width:100%;
+
+animation:flotar 3s infinite;
+
+}
+
+@keyframes flotar{
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+}
+
+/*=========================
+TITULO
+==========================*/
+
+h1{
+
+font-size:60px;
+
+margin:20px 0;
+
+text-shadow:0 0 20px black;
+
+}
+
+/*=========================
+MENSAJE
+==========================*/
+
+#mensaje{
+
+font-size:24px;
+
+line-height:1.8;
+
+margin:20px auto;
+
+width:90%;
+
+min-height:180px;
+
+text-shadow:0 0 8px black;
+
+}
+
+/*=========================
+CORAZON
+==========================*/
+
+.corazon{
+
+width:120px;
+
+margin:25px 0;
+
+animation:latir 1s infinite;
+
+}
+
+@keyframes latir{
+
+50%{
+
+transform:scale(1.15);
+
+}
+
+}
+
+/*=========================
+FOTO
+==========================*/
+
+.foto{
+
+width:260px;
+
+border-radius:25px;
+
+border:5px solid white;
+
+box-shadow:0 0 30px hotpink;
+
+transition:.5s;
+
+}
+
+.foto:hover{
+
+transform:scale(1.05);
+
+}
+
+/*=========================
+ESTRELLAS
+==========================*/
+
+.estrella{
+
+position:absolute;
+
+font-size:25px;
+
+animation:girar 5s linear infinite;
+
+}
+
+.s1{
+
+top:20px;
+left:30px;
+
+}
+
+.s2{
+
+top:40px;
+right:30px;
+
+}
+
+.s3{
+
+bottom:30px;
+left:60px;
+
+}
+
+.s4{
+
+bottom:30px;
+right:60px;
+
+}
+
+@keyframes girar{
+
+100%{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+/*=========================
+RESPONSIVE
+==========================*/
+
+@media(max-width:700px){
+
+h1{
+
+font-size:38px;
+
+}
+
+#mensaje{
+
+font-size:19px;
+
+}
+
+.foto{
+
+width:210px;
+
+}
+
+.corazon{
+
+width:90px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- AUDIO -->
+
+<audio autoplay loop>
+
+<source src="../audio/feliz cumpleaños.mp3">
+
+</audio>
+
+<!-- CONFETTI -->
+
+<img class="confetti" src="../gif/confetti.gif">
+
+<!-- TARJETA -->
+
+<div class="tarjeta">
+
+<div class="estrella s1">✨</div>
+<div class="estrella s2">⭐</div>
+<div class="estrella s3">💖</div>
+<div class="estrella s4">🎈</div>
+
+<img class="feliz" src="../img/fondo.png">
+
+<h1>🎉 ¡Feliz Cumpleaños! 🎂</h1>
+
+<p id="mensaje"></p>
+
+<img class="corazon" src="../img/corazon.png">
+
+<br><br>
+
+<img class="foto" src="../img/maria-jualia.png">
+
+</div>
+
+<script>
+
+const texto="💖 Gracias por llegar a mi vida. Espero que hoy sea un día lleno de alegría, abrazos, sonrisas y momentos inolvidables. Nunca olvides lo increíble que eres y lo mucho que significas para quienes te queremos. Que Dios te bendiga siempre, que todos tus sueños se hagan realidad y que este nuevo año de vida venga lleno de amor, éxito y felicidad. ¡Feliz cumpleaños! 🎂❤️";
+
+let i=0;
+
+function escribir(){
+
+if(i<texto.length){
+
+document.getElementById("mensaje").innerHTML+=texto.charAt(i);
+
+i++;
+
+setTimeout(escribir,35);
+
+}
+
+}
+
+escribir();
+
+</script>
+
+</body>
+</html>
